@@ -38,12 +38,12 @@ class Basket
 
       if offer
         line_total = offer.calculate(quantity)
-        total += line_total
+        total += line_total.round(2, :down)
       else
         product = product_catalog.find { |product| product.code == product_code }
         product_price = BigDecimal(product.price.to_s)
         line_total = product_price * quantity
-        total += line_total
+        total += line_total.round(2, :down)
       end
     end
 
