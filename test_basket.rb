@@ -3,7 +3,6 @@
 require_relative 'models/basket'
 require_relative 'models/product'
 require_relative 'models/delivery_rule'
-require_relative 'models/offers/offer'
 require_relative 'models/offers/buy_one_get_second_half_price'
 
 # Test suite for Basket class
@@ -70,11 +69,33 @@ class BasketTest
 
     failed.zero?
   end
+
+  def self.run_exception_test
+    puts "Running Exception Test..."
+    puts "=" * 50
+
+    basket = Basket.new(
+      product_catalog: PRODUCT_CATALOG,
+      delivery_rules: DELIVERY_RULES,
+      offers: OFFERS
+    )
+
+    begin
+      basket.add('invalid_product_code')
+    rescue ArgumentError => e
+      puts "✓ Exception Test PASSED: #{e.message}"
+    else
+      puts "✗ Exception Test FAILED: No exception raised"
+    end
+
+    puts "=" * 50
+  end
 end
 
 # Run tests only if file is run directly
 if __FILE__ == $PROGRAM_NAME
   success = BasketTest.run_tests
+  BasketTest.run_exception_test
 
   exit(success ? 0 : 1)
 end
