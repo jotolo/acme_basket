@@ -30,7 +30,7 @@ module Offers
       # Add any remaining single item at full price
       total += product_price * remainder
 
-      total.round(2)
+      total.round(2, :down) # Ensure consistent rounding
     end
   end
 end
